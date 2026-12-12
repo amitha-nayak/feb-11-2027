@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Amitha &amp; Harsha — Wedding</title>
+<style>
+:root{--bg:#fdf8f3;--card:#fff;--ink:#3d2c29;--muted:#8a7168;--accent:#b4552d;--line:#f0e2d8}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink)}
+main{max-width:680px;margin:0 auto;padding:24px 16px 64px}
+header{text-align:center;padding:32px 0 8px}.kicker{letter-spacing:.25em;text-transform:uppercase;color:var(--accent);font-size:12px;margin:0}
+h1{font-size:42px;margin:8px 0;font-weight:normal}.sub{color:var(--muted);margin:4px 0}.small{font-size:13px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:18px}
+h2{font-size:20px;font-weight:normal;margin:0 0 12px;color:var(--accent)}h3{font-size:16px;font-weight:normal;color:var(--muted)}
+ul{list-style:none;margin:0;padding:0}.row{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.row:first-child{border-top:none}
+.grow{flex:1}.date{min-width:118px;color:var(--muted);font-size:14px}.check{color:var(--accent);font-size:18px}
+small{color:var(--muted)}.tag{background:#f7e8dd;color:var(--accent);border-radius:999px;padding:1px 8px;font-size:12px;font-family:sans-serif}
+.tag.soft{background:#f3efe9;color:var(--muted)}.empty{color:var(--muted)}
+#gate{max-width:380px;margin:18vh auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;text-align:center}
+#gate input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px;margin:14px 0}
+#gate button{width:100%;padding:12px;border:none;border-radius:10px;background:var(--accent);color:#fff;font-size:16px;cursor:pointer}
+#err{color:#b3261e;min-height:20px;font-size:14px}
+</style></head><body>
+<div id="gate"><p class="kicker">Amitha &amp; Harsha</p><h1 style="font-size:30px">Our wedding</h1>
+<p class="sub">This page is password-protected.<br>Enter the family password to view it.</p>
+<input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+<button id="open">Open</button><p id="err"></p></div>
+<main id="content" hidden></main>
+<script>
+const payload = {"salt":"jpl/0fPNyctEjM8aorXgJg==","iv":"PK/1oOI7sbuvtoDm","iterations":600000,"data":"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"};
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+async function unlock() {
+  const pw = document.getElementById('pw').value;
+  const err = document.getElementById('err');
+  err.textContent = '';
+  try {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: b64(payload.salt), iterations: payload.iterations, hash: 'SHA-256' },
+      base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(payload.iv) }, key, b64(payload.data));
+    const html = new TextDecoder().decode(plain);
+    const main = document.getElementById('content');
+    main.innerHTML = html;
+    main.querySelectorAll('script').forEach((old) => {
+      const s = document.createElement('script'); s.textContent = old.textContent; old.replaceWith(s);
+    });
+    document.getElementById('gate').hidden = true;
+    main.hidden = false;
+  } catch (e) {
+    err.textContent = 'That password did not work. Please check and try again.';
+  }
+}
+document.getElementById('open').addEventListener('click', unlock);
+document.getElementById('pw').addEventListener('keydown', (e) => { if (e.key === 'Enter') unlock(); });
+</script></body></html>
